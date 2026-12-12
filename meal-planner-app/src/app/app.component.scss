@@ -15,6 +15,8 @@
 }
 
 .app-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -37,6 +39,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.menu-toggle,
+.mobile-menu {
+  display: none;
 }
 
 .header-controls {
@@ -88,10 +95,87 @@
   .header-controls {
     width: 100%;
     justify-content: space-between;
+    gap: 8px;
+  }
+
+  .top-nav {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .top-nav a {
     padding: 9px 10px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #3c4858;
+    cursor: pointer;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:focus-visible {
+    background: #ede2ff;
+    color: #5c2fa5;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    display: none;
+    min-width: 180px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #dfe1e5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 14px rgba(28, 35, 54, 0.12);
+  }
+
+  .mobile-menu.mobile-menu-open {
+    display: flex;
+  }
+
+  .mobile-menu a {
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2f3a4b;
+    font-weight: 600;
+  }
+
+  .mobile-menu a.active {
+    background: #ede2ff;
+    color: #5c2fa5;
+  }
+
+  .settings-link {
+    display: none;
+  }
+
+  .desktop-history-link {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+
+  .mobile-menu:not(.mobile-menu-open) {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
   }
 }
 .data-status {

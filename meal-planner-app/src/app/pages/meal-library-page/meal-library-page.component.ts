@@ -123,10 +123,6 @@ export class MealLibraryPageComponent {
     return this.mealPlanner.getMealTypeLabel(type);
   }
 
-  getMealNameById(mealId: string | null): string {
-    return this.mealPlanner.getMealNameById(mealId);
-  }
-
   deleteMeal(meal: Meal): void {
     this.dialog
       .open(ConfirmMealDeleteDialogComponent, {

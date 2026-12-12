@@ -1,0 +1,25 @@
+<div class="page-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Previous meal plans</p>
+      <h1>Meal History</h1>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="history-list" *ngIf="mealPlanner.historyPlans.length; else noHistory">
+      <article class="history-card" *ngFor="let plan of mealPlanner.historyPlans; let planIndex = index">
+        <h2>{{ planIndex === 0 ? 'Last Week' : 'W/C ' + plan.weekStart }}</h2>
+        <ul>
+          <li *ngFor="let mealId of plan.mealIds; let dayIndex = index">
+            {{ getWeekdayLabel(plan.weekStart, dayIndex) }}:
+            {{ mealPlanner.getMealNameById(mealId) }}
+          </li>
+        </ul>
+      </article>
+    </div>
+    <ng-template #noHistory>
+      <p class="empty-state">No previous meal plans yet.</p>
+    </ng-template>
+  </section>
+</div>

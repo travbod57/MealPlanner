@@ -3,14 +3,40 @@
     <div class="brand">whats4dinnerDF</div>
     <div class="header-controls">
       <nav class="top-nav" aria-label="Main navigation">
-        <a routerLink="/this-week" routerLinkActive="active">This Week</a>
-        <a routerLink="/plan-next-week" routerLinkActive="active">Plan Next Week</a>
-        <a routerLink="/meals" routerLinkActive="active">Meal Library</a>
+        <a routerLink="/this-week" routerLinkActive="active" (click)="closeMobileMenu()">This Week</a>
+        <a routerLink="/plan-next-week" routerLinkActive="active" (click)="closeMobileMenu()">Plan Next Week</a>
+        <a routerLink="/meals" routerLinkActive="active" (click)="closeMobileMenu()">Meal Library</a>
+        <a class="desktop-history-link" routerLink="/history" routerLinkActive="active">History</a>
       </nav>
-      <a class="settings-link" routerLink="/settings" routerLinkActive="active" aria-label="Settings" title="Settings">
+      <a
+        class="settings-link"
+        routerLink="/settings"
+        routerLinkActive="active"
+        aria-label="Settings"
+        title="Settings"
+      >
         <mat-icon>settings</mat-icon>
       </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="mobileMenuOpen"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="mobileMenuOpen ? 'Close menu' : 'Open menu'"
+        (click)="toggleMobileMenu()"
+      >
+        <mat-icon aria-hidden="true">{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+      </button>
     </div>
+    <nav
+      id="mobile-menu"
+      class="mobile-menu"
+      [class.mobile-menu-open]="mobileMenuOpen"
+      aria-label="Settings and history"
+    >
+      <a routerLink="/history" routerLinkActive="active" (click)="closeMobileMenu()">History</a>
+      <a routerLink="/settings" routerLinkActive="active" (click)="closeMobileMenu()">Settings</a>
+    </nav>
   </header>
 
   <main class="content-shell">

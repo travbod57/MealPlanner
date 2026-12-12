@@ -158,17 +158,6 @@
     </div>
   </section>
 
-  <section class="panel" *ngIf="mealPlanner.historyPlans.length">
-    <h2>History</h2>
-    <div class="history-list">
-      <article class="history-card" *ngFor="let plan of mealPlanner.historyPlans">
-        <h3>{{ plan.weekStart }}</h3>
-        <ul>
-          <li *ngFor="let mealId of plan.mealIds">{{ getMealNameById(mealId) }}</li>
-        </ul>
-      </article>
-    </div>
-  </section>
 </div>
 
 <ng-template #noMealsTemplate>

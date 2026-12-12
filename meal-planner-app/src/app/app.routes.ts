@@ -4,6 +4,7 @@ import { MealFormPageComponent } from './pages/meal-form-page/meal-form-page.com
 import { MealDetailPageComponent } from './pages/meal-detail-page/meal-detail-page.component';
 import { MealLibraryPageComponent } from './pages/meal-library-page/meal-library-page.component';
 import { MealPickerPageComponent } from './pages/meal-picker-page/meal-picker-page.component';
+import { HistoryPageComponent } from './pages/history-page/history-page.component';
 import { SettingsPageComponent } from './pages/settings-page/settings-page.component';
 import { ThisWeekPageComponent } from './pages/this-week-page/this-week-page.component';
 import { WeeklyPlanPageComponent } from './pages/weekly-plan-page/weekly-plan-page.component';
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'this-week', component: ThisWeekPageComponent, title: 'This Week | whats4dinnerDF' },
   { path: 'plan-next-week', component: WeeklyPlanPageComponent, title: 'Plan Next Week | whats4dinnerDF' },
   { path: 'settings', component: SettingsPageComponent, title: 'Settings | whats4dinnerDF' },
+  { path: 'history', component: HistoryPageComponent, title: 'History | whats4dinnerDF' },
   {
     path: 'plan-next-week/:dayIndex/choose',
     component: MealPickerPageComponent,

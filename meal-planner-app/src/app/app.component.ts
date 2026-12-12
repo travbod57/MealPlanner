@@ -20,4 +20,13 @@ import { MealPlannerService } from './meal-planner.service';
 })
 export class AppComponent {
   readonly mealPlanner = inject(MealPlannerService);
+  mobileMenuOpen = false;
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen = false;
+  }
 }

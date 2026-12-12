@@ -9,7 +9,15 @@
   <section class="panel">
     <div class="history-list" *ngIf="mealPlanner.historyPlans.length; else noHistory">
       <article class="history-card" *ngFor="let plan of mealPlanner.historyPlans; let planIndex = index">
-        <h2>{{ planIndex === 0 ? 'Last Week' : 'W/C ' + plan.weekStart }}</h2>
+        <h2>
+          {{
+            planIndex === 0
+              ? 'Last Week'
+              : planIndex === 1
+                ? '2 Weeks Ago'
+                : 'W/C ' + plan.weekStart
+          }}
+        </h2>
         <ul>
           <li *ngFor="let mealId of plan.mealIds; let dayIndex = index">
             {{ getWeekdayLabel(plan.weekStart, dayIndex) }}:

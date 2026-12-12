@@ -322,6 +322,46 @@ describe('MealPlannerService randomizePlan', () => {
     }
   });
 
+  it('keeps only the five most recent history plans when the draft becomes This Week', () => {
+    const upcomingWeekStart = service.nextWeekStart();
+    const upcomingDate = new Date(`${upcomingWeekStart}T12:00:00`);
+    const previousPlans = Array.from({ length: 7 }, (_, index) => {
+      const weekStart = new Date(upcomingDate);
+      weekStart.setDate(weekStart.getDate() - (index + 1) * 7);
+      const month = String(weekStart.getMonth() + 1).padStart(2, '0');
+      const day = String(weekStart.getDate()).padStart(2, '0');
+      return {
+        id: `history-plan-${index + 1}`,
+        weekStart: `${weekStart.getFullYear()}-${month}-${day}`,
+        mealIds: Array(7).fill(null),
+        generatedAt: '2026-10-01T12:00:00.000Z',
+      };
+    });
+    service.plans = previousPlans;
+    service.setDraftPlanMeal(0, service.meals[0].id);
+
+    jasmine.clock().install();
+    jasmine.clock().mockDate(upcomingDate);
+    try {
+      expect(service.thisWeekPlan?.weekStart).toBe(upcomingWeekStart);
+      expect(service.historyPlans.map((plan) => plan.id)).toEqual([
+        'history-plan-1',
+        'history-plan-2',
+        'history-plan-3',
+        'history-plan-4',
+        'history-plan-5',
+      ]);
+      expect(service.plans).toHaveSize(6);
+      expect(
+        JSON.parse(localStorage.getItem('meal-planner-plans') ?? '[]').map(
+          (plan: { id: string }) => plan.id,
+        ),
+      ).toEqual(service.plans.map((plan) => plan.id));
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
   it('saves and edits preparation steps as a numbered list', () => {
     const form: MealFormState = {
       ...service.editMeal(createMeal('prep-meal', false)),

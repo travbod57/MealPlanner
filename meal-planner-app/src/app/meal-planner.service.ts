@@ -80,6 +80,7 @@ interface LegacyHouseholdData extends HouseholdMetadata {
 }
 
 const FIRESTORE_BATCH_SIZE = 450;
+const MAX_HISTORY_PLANS = 5;
 const MEAL_STORAGE_KEY = 'meal-planner-meals';
 const PLAN_STORAGE_KEY = 'meal-planner-plans';
 const DRAFT_PLAN_STORAGE_KEY = 'meal-planner-draft-plan';
@@ -903,11 +904,28 @@ export class MealPlannerService {
           });
         }
       }
+      this.retainRecentHistoryPlans();
       this.draftMealIds = Array(7).fill(null);
       this.draftPlanWeekStart = upcomingWeekStart;
       return true;
     }
     return false;
+  }
+
+  private retainRecentHistoryPlans(): void {
+    const currentWeekStart = this.currentWeekStart();
+    const recentHistoryIds = new Set(
+      this.plans
+        .filter((plan) => plan.weekStart < currentWeekStart)
+        .sort((a, b) => b.weekStart.localeCompare(a.weekStart))
+        .slice(0, MAX_HISTORY_PLANS)
+        .map((plan) => plan.id),
+    );
+
+    this.plans = this.plans.filter(
+      (plan) =>
+        plan.weekStart >= currentWeekStart || recentHistoryIds.has(plan.id),
+    );
   }
 
   private loadSettings(): void {
